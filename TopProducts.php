@@ -16,6 +16,7 @@ use Propel\Runtime\Connection\ConnectionInterface;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ServicesConfigurator;
 use Symfony\Component\Finder\Finder;
 use Thelia\Core\Install\Database;
+use Thelia\Core\SharedCache\SharedCacheContributorInterface;
 use Thelia\Module\BaseModule;
 use TopProducts\Model\TopProductQuery;
 
@@ -36,9 +37,17 @@ class TopProducts extends BaseModule
                 __DIR__.'/TopProducts.php',
                 __DIR__.'/Model/Base/*',
                 __DIR__.'/Model/Map/*',
+                __DIR__.'/SharedCache/*',
             ])
             ->autowire(true)
             ->autoconfigure(true);
+
+        // The shared cache of the pages exists from Thelia 3.3 on: the module works without it.
+        if (interface_exists(SharedCacheContributorInterface::class)) {
+            $services->load(self::getModuleCode().'\\SharedCache\\', __DIR__.'/SharedCache')
+                ->autowire(true)
+                ->autoconfigure(true);
+        }
     }
 
     public function postActivation(?ConnectionInterface $con = null): void
