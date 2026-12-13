@@ -41,3 +41,10 @@ Each item exposes `id`, `elementKey`, `elementId`, `selectionCode`, `position` a
     GET /api/front/top_products?elementKey=category&elementId=12&selectionCode=best
 
 `GET /api/front/top_products/{id}` reads one row.
+
+## Shared cache
+
+On Thelia 3.3 and later, a page that reads `/api/front/top_products` through `resources()` may still be shared by the
+cache of the core (`shared_cache_mode`): it carries the keys `top_products` and `products`. Adding, replacing, moving
+or removing a top product purges `top_products`; a change of a product purges `products`. On an older core, nothing
+is declared and the module works as before.
