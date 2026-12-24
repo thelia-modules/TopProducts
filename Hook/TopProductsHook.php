@@ -51,7 +51,7 @@ class TopProductsHook extends BaseHook
 
     public function addBrandTopProductsTab(HookRenderBlockEvent $event): void
     {
-        $brandId = $event->getArgument('brand_id');
+        $brandId = $event->getArgument('id');
 
         $event->add(
             [
@@ -75,6 +75,6 @@ class TopProductsHook extends BaseHook
 
     public function addTopProductsCss(HookRenderEvent $event): void
     {
-        $event->add('<link rel="stylesheet" href="/modules/TopProducts/top_products/assets/dist/css/app.css">');
+        $event->add('<link rel="stylesheet" href="/modules/TopProducts/top_products/assets/dist/css/app.css?v=2.3.1">');
     }
 }
